@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane fx:id="root" styleClass="app-bg" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.mycompany.pawpal.ui.controller.LoginController">
+    <HBox styleClass="app-shell" maxWidth="1120" maxHeight="720" prefWidth="1120" prefHeight="680">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="transparent-scroll" HBox.hgrow="ALWAYS">
+            <VBox spacing="14" styleClass="auth-form">
+                <fx:define>
+                    <ToggleGroup fx:id="roleGroup"/>
+                </fx:define>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <StackPane fx:id="logoTile" styleClass="logo-tile"/>
+                    <Label text="PawPal" styleClass="logo-text"/>
+                </HBox>
+                <Label text="Welcome back" styleClass="auth-title"/>
+                <Label text="Log in to continue. Choose your role first." styleClass="page-sub"/>
+
+                <HBox spacing="8">
+                    <ToggleButton fx:id="adminBtn" text="Admin" toggleGroup="$roleGroup" styleClass="role-btn"/>
+                    <ToggleButton fx:id="doctorBtn" text="Doctor" toggleGroup="$roleGroup" styleClass="role-btn"/>
+                    <ToggleButton fx:id="ownerBtn" text="Pet Owner" toggleGroup="$roleGroup" styleClass="role-btn"/>
+                </HBox>
+
+                <Label text="Email" styleClass="field-label"/>
+                <TextField fx:id="emailField" promptText="you@example.com" styleClass="field"/>
+                <Label text="Password" styleClass="field-label"/>
+                <PasswordField fx:id="passField" promptText="Your password" styleClass="field" onAction="#onLogin"/>
+                <Label fx:id="errorLabel" styleClass="error-text" wrapText="true"/>
+                <Button text="Log in" styleClass="btn-primary" maxWidth="Infinity" onAction="#onLogin"/>
+                <Label fx:id="hintLabel" styleClass="hint-text" wrapText="true"/>
+                <HBox spacing="4" alignment="CENTER_LEFT">
+                    <Label text="New to PawPal?" styleClass="page-sub"/>
+                    <Hyperlink text="Create an account" onAction="#onSignup"/>
+                </HBox>
+                <Hyperlink text="Back to start" onAction="#onBack"/>
+            </VBox>
+        </ScrollPane>
+        <StackPane fx:id="art" styleClass="auth-art" prefWidth="460" minWidth="0"/>
+    </HBox>
+</StackPane>

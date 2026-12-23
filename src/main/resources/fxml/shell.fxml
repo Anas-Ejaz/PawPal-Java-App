@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane fx:id="root" styleClass="app-bg" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.mycompany.pawpal.ui.controller.ShellController">
+    <BorderPane fx:id="shell" styleClass="app-shell" maxWidth="Infinity" maxHeight="Infinity">
+        <left>
+            <!-- Fixed, full height, never inside the page ScrollPane. Only the nav list scrolls if the window is short. -->
+            <VBox fx:id="sidebar" styleClass="sidebar" spacing="6" prefWidth="244" minWidth="244" maxWidth="244">
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="logo-row">
+                    <StackPane fx:id="logoTile" styleClass="logo-tile"/>
+                    <VBox>
+                        <Label text="PawPal" styleClass="logo-text"/>
+                        <Label fx:id="roleLabel" styleClass="logo-sub"/>
+                    </VBox>
+                </HBox>
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                            styleClass="transparent-scroll" VBox.vgrow="ALWAYS" minHeight="0">
+                    <VBox fx:id="navBox" spacing="6" styleClass="nav-box"/>
+                </ScrollPane>
+                <VBox fx:id="profileBox" spacing="8"/>
+                <Button fx:id="logoutBtn" text="Log out" styleClass="logout-btn" maxWidth="Infinity" onAction="#onLogout"/>
+            </VBox>
+        </left>
+        <center>
+            <ScrollPane fx:id="scroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll"/>
+        </center>
+        <bottom>
+            <HBox fx:id="bottomNav" styleClass="bottom-nav" alignment="CENTER" spacing="4" visible="false" managed="false"/>
+        </bottom>
+    </BorderPane>
+</StackPane>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane fx:id="root" styleClass="app-bg" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.mycompany.pawpal.ui.controller.LandingController">
+    <HBox styleClass="app-shell" maxWidth="1200" maxHeight="760" prefWidth="1200" prefHeight="720">
+        <VBox spacing="16" styleClass="landing-text" HBox.hgrow="ALWAYS" minWidth="300">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <StackPane fx:id="logoTile" styleClass="logo-tile"/>
+                <VBox>
+                    <Label text="PawPal" styleClass="logo-text"/>
+                    <Label text="VET CARE, SIMPLIFIED" styleClass="logo-sub"/>
+                </VBox>
+            </HBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="Care that wags back." styleClass="landing-title" wrapText="true"/>
+            <Label text="Book vet visits, follow doctor notes and keep every pet happy. One cozy place for pet parents, doctors and clinic admins."
+                   styleClass="landing-sub" wrapText="true"/>
+            <HBox spacing="12">
+                <Button text="Create account" styleClass="btn-primary" onAction="#onSignup"/>
+                <Button text="Log in" styleClass="btn-outline" onAction="#onLogin"/>
+            </HBox>
+            <HBox spacing="8">
+                <Label text="Easy booking" styleClass="chip, chip-pink"/>
+                <Label text="Doctor notes" styleClass="chip, chip-blue"/>
+                <Label text="No overlaps" styleClass="chip, chip-green"/>
+            </HBox>
+            <Region VBox.vgrow="ALWAYS"/>
+        </VBox>
+        <StackPane fx:id="art" styleClass="landing-art" prefWidth="580" minWidth="0"/>
+    </HBox>
+</StackPane>
