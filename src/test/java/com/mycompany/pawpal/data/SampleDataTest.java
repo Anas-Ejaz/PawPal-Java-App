@@ -1,5 +1,6 @@
 package com.mycompany.pawpal.data;
 
+import com.mycompany.pawpal.data.SampleData.Doctor;
 import com.mycompany.pawpal.data.SampleData.Pet;
 import com.mycompany.pawpal.data.SampleData.Species;
 import com.mycompany.pawpal.model.Role;
@@ -15,29 +16,28 @@ class SampleDataTest {
         Database.enabled = false;   // test only the Java logic, never the real MySQL
     }
 
-    // helper: makes an owner account with a unique email and name
     private static String newOwner(String tag) {
         String email = tag + System.nanoTime() + "@test.com";
         assertNull(SampleData.register(Role.OWNER, "Owner " + tag + System.nanoTime(), email, "secret1", ""));
         return email;
     }
 
+    private static Doctor newDoctor(String name) {
+        return SampleData.addDoctor(name, "General", "0300-0000000", 1.5, 4.8);
+    }
+
     // ---------- authentication ----------
-    @Test
-    void demoOwnerCanLogIn() {
-        assertNotNull(SampleData.authenticate("owner@pawpal.local", "demo123", Role.OWNER));
-    }
-
-    @Test
-    void wrongPasswordOrRoleIsRejected() {
-        assertNull(SampleData.authenticate("owner@pawpal.local", "wrong", Role.OWNER));
-        assertNull(SampleData.authenticate("owner@pawpal.local", "demo123", Role.DOCTOR));
-    }
-
     @Test
     void newOwnerCanSignUpAndLogIn() {
         String email = newOwner("login");
         assertNotNull(SampleData.authenticate(email, "secret1", Role.OWNER));
+    }
+
+    @Test
+    void wrongPasswordOrRoleIsRejected() {
+        String email = newOwner("badpw");
+        assertNull(SampleData.authenticate(email, "wrong", Role.OWNER));
+        assertNull(SampleData.authenticate(email, "secret1", Role.DOCTOR));
     }
 
     @Test
@@ -76,8 +76,9 @@ class SampleDataTest {
 
     @Test
     void deletePetRemovesItAndItsAppointments() {
+        Doctor d = newDoctor("Dr. Del Test");
         Pet p = SampleData.addPet("Del Owner", "Gone", Species.DOG, "Pug", "4 years");
-        assertNull(SampleData.addRequest(p, SampleData.DOCTORS.get(0), "2:30 PM", "Checkup"));
+        assertNull(SampleData.addRequest(p, d, "2:30 PM", "Checkup"));
         SampleData.deletePet(p);
         assertFalse(SampleData.PETS.contains(p));
         assertTrue(SampleData.apptsOf(p).isEmpty());
@@ -88,14 +89,15 @@ class SampleDataTest {
     void transferMovesPetAndItsAppointmentsToNewOwner() {
         String email = newOwner("to");
         String newName = SampleData.USERS.get(email).name;
+        Doctor d = newDoctor("Dr. Transfer Test");
         Pet p = SampleData.addPet("Old Owner", "Mover", Species.CAT, "Siamese", "2 years");
-        SampleData.addRequest(p, SampleData.DOCTORS.get(0), "2:30 PM", "Checkup");
+        SampleData.addRequest(p, d, "2:30 PM", "Checkup");
 
         assertNull(SampleData.transferPet(p, email));
 
         assertEquals(newName, p.owner);
         assertTrue(SampleData.petsOf(newName).contains(p));
-        assertEquals(1, SampleData.upcomingOf(newName).size());   // the schedule moved too
+        assertEquals(1, SampleData.upcomingOf(newName).size());
         assertTrue(SampleData.petsOf("Old Owner").isEmpty());
     }
 
@@ -108,7 +110,9 @@ class SampleDataTest {
 
     @Test
     void transferToDoctorAccountFails() {
+        String docEmail = "docxfer" + System.nanoTime() + "@test.com";
+        SampleData.register(Role.DOCTOR, "Dr. NoXfer", docEmail, "secret1", "Dental");
         Pet p = SampleData.addPet("Another Owner", "Stay2", Species.DOG, "Pug", "1 year");
-        assertNotNull(SampleData.transferPet(p, "doctor@pawpal.local"));
+        assertNotNull(SampleData.transferPet(p, docEmail));
     }
 }
